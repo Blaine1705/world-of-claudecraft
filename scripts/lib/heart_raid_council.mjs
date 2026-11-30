@@ -232,7 +232,9 @@ export const council = {
   title: 'Hammer Council',
   tids: { guardian: 'heart_hammer_guardian', singer: 'heart_seam_singer' },
   swapAura: AURA.weight,
-  swapStacks: 1,
+  // The tier's count rides the aura's value3 (COUNCIL_DIFFICULTY weightSwap,
+  // every tier); this is only the fallback for an aura without it.
+  swapStacks: 3,
   tp: '/dev heart tp pit',
   setup(diff) {
     const out = ['/dev heart kill pack h1', '/dev heart kill pack h2', '/dev heart kill pack h3'];
@@ -1353,7 +1355,13 @@ function tankPlan(world, st, b) {
       tanks.find((p) => p.bot?.spec.key === 'mt') ??
       tanks[0];
   const other = main ? tanks.find((p) => p.pid !== main.pid) : null;
-  if (main && other && hasAura(main, AURA.weight) && !hasAura(other, AURA.weight)) {
+  // Swap at the tier's count of Hammer's Weight (value3), and only to a tank
+  // still under it: the 45 s stacks outlast the 18 s between Weights, so
+  // both tanks carry some.
+  const weightOf = (p) => p?.auras?.find((a) => a.id === AURA.weight);
+  const weightCount = (p) => weightOf(p)?.stacks ?? 0;
+  const swapAt = weightOf(main)?.value3 ?? council.swapStacks;
+  if (main && other && weightCount(main) >= swapAt && weightCount(other) < swapAt) {
     if (!st.swapSince || Date.now() - st.swapSince > 3000) {
       main = other;
       st.swapSince = Date.now();

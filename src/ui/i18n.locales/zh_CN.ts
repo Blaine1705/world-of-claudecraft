@@ -48,9 +48,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '山岳之怒命中{wraths}次后，他的能量充能速度变为{mult}倍：大约每{cycle}秒一次山岳之怒。',
   'bossJournal.smithHeart.council.enrageResponse': '计划在此之前击败议会。',
   'bossJournal.smithHeart.council.weightSummary':
-    '每{every}秒，对他的坦克施法{cast}秒：一记相当于普通攻击{mult}倍的重击，随后坦克在{seconds}秒内受到的物理伤害提高{taken}。',
-  'bossJournal.smithHeart.council.weightResponse':
-    '命中后另一名坦克立即嘲讽。坦克绝不能连续承受两次。',
+    '每{every}秒，对他的坦克施法{cast}秒：一记相当于普通攻击{mult}倍的重击，并施加一层重锤之压，持续{seconds}秒。每层使他的自动攻击对该坦克的伤害提高{per}，层数没有上限。',
+  'bossJournal.smithHeart.council.weightResponse': '{swap}层时换坦。',
   'bossJournal.smithHeart.council.hammerfallName': '锤落',
   'bossJournal.smithHeart.council.hammerfallSummary':
     '每{every}次攻击，他的重击会横扫前方{arc}度、{range}码内的扇形区域，对其中的所有人造成相当于一次攻击{share}的伤害。',
@@ -161,9 +160,9 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '在风与风暴阶段，每{every}秒，闪电标记{marks}名玩家和另外{spots}处位置。{warn}秒后在{radius}码内造成{min}到{max}点伤害。',
   'bossJournal.smithHeart.breath.skyResponse': '走出你的圆圈，并让圆圈远离团队。',
   'bossJournal.smithHeart.breath.blowSummary':
-    '每{every}秒，对坦克施法{cast}秒：造成{min}到{max}点自然伤害，并将坦克径直向远离艾尔温的方向抛出，起初{first}码，每层风蚀都会抛得更远，最多{last}码。它绝不会把坦克抛出崖檐。层数持续{seconds}秒。',
+    '每{every}秒，对坦克施法{cast}秒：造成{min}到{max}点自然伤害，并将坦克径直向远离艾尔温的方向抛出，起初{first}码，每层风蚀都会抛得更远，最多{last}码。它绝不会把坦克抛出崖檐。每层还使它的自动攻击对该坦克的伤害提高{per}，没有上限，持续{seconds}秒。',
   'bossJournal.smithHeart.breath.blowHeroicSummary':
-    '每{every}秒，对坦克施法{cast}秒：造成{min}到{max}点自然伤害，并将坦克径直向远离艾尔温的方向抛出，起初{first}码，每层风蚀都会抛得更远。{ruin}层时的重击会把坦克抛出崖檐。层数持续{seconds}秒。',
+    '每{every}秒，对坦克施法{cast}秒：造成{min}到{max}点自然伤害，并将坦克径直向远离艾尔温的方向抛出，起初{first}码，每层风蚀都会抛得更远。{ruin}层时的重击会把坦克抛出崖檐。每层还使它的自动攻击对该坦克的伤害提高{per}，没有上限，持续{seconds}秒。',
   'bossJournal.smithHeart.breath.blowResponse': '{swap}层时换坦。',
   'bossJournal.smithHeart.breath.galeName': '游荡狂风',
   'bossJournal.smithHeart.breath.galeSummary':
@@ -228,7 +227,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '每{every}秒，一名玩家被标记{seconds}秒。每{strike}秒会有一道闪电落在其脚下：{warn}秒后在{radius}码内造成{min}到{max}点伤害，并留下带电的地面，在{charged}秒内每秒造成{cMin}到{cMax}点伤害。',
   'bossJournal.smithHeart.breath.drawnResponse': '被标记：保持移动，把落雷引向远离团队的边缘。',
   'bossJournal.smithHeart.breath.thunderSummary':
-    '每{every}秒，对坦克施法{cast}秒：造成{min}到{max}点自然伤害，并施加一层雷霆充盈，持续{seconds}秒，每层使坦克受到的自然及其他魔法伤害提高{per}。达到{draw}层起，每道跳跃雷击也会跳到该坦克身上。',
+    '每{every}秒，对坦克施法{cast}秒：造成{min}到{max}点自然伤害，并施加一层雷霆充盈，持续{seconds}秒，每层使它的自动攻击对坦克的伤害提高{per}，层数没有上限。达到{draw}层起，每道跳跃雷击也会跳到该坦克身上。',
   'bossJournal.smithHeart.breath.thunderResponse': '{swap}层时换坦。',
   'bossJournal.smithHeart.breath.swellName': '膨胀风暴',
   'bossJournal.smithHeart.breath.swellSummary':
@@ -283,9 +282,9 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '每{every}秒，施法{cast}秒：她前方{arc}度、{range}码内的锥形区域造成{min}到{max}点冰霜伤害，并增加{cold}点寒意。',
   'bossJournal.smithHeart.quench.breathResponse': '坦克让她面朝外；其他人不要站在她面前。',
   'bossJournal.smithHeart.quench.temperSummary':
-    '每命中{every}次攻击，她的双拳会砸向前方{arc}度、{range}码内的扇形区域。每次淬火打击命中坦克都会施加一层霜淬，持续{seconds}秒：每层使坦克的寒意不会低于{cold}，并使其受到的冰霜伤害提高{frost}。最多叠加{most}层。',
+    '每命中{every}次攻击，她的双拳会砸向前方{arc}度、{range}码内的扇形区域。每次淬火打击命中坦克都会施加一层霜淬，持续{seconds}秒：每层使坦克的寒意不会低于{cold}，并使她的自动攻击对其伤害提高{frost}，层数没有上限。寒意下限最多计算{most}层。',
   'bossJournal.smithHeart.quench.temperHeroicSummary':
-    '每命中{every}次攻击，她的双拳会砸向前方{arc}度、{range}码内的扇形区域。每次淬火打击命中坦克都会施加一层霜淬，持续{seconds}秒：每层使坦克的寒意不会低于{cold}，并使其受到的冰霜伤害提高{frost}。达到{most}层时坦克会被冻结。',
+    '每命中{every}次攻击，她的双拳会砸向前方{arc}度、{range}码内的扇形区域。每次淬火打击命中坦克都会施加一层霜淬，持续{seconds}秒：每层使坦克的寒意不会低于{cold}，并使她的自动攻击对其伤害提高{frost}，层数没有上限。达到{most}层时坦克会被冻结。',
   'bossJournal.smithHeart.quench.temperResponse': '{swap}层时换坦。',
   'bossJournal.smithHeart.quench.bladeSummary':
     '每{every}秒，苏醒的利刃依次标记玩家（每轮{marks}名）。利刃沿穿过每名被标记者的直线飞过湖面，直线会跟随该玩家，直到飞出前{lock}秒锁定：直线上的人受到{min}到{max}点冰霜伤害并获得{cold}点寒意。她越虚弱，每轮来得越快。',
@@ -334,7 +333,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '被标记：离开该位置。所有人站在涌浪路线之间的空隙里；靠近伊格纳扎尔的一侧总是安全的。',
   'bossJournal.smithHeart.heat.gripName': '余烬之握',
   'bossJournal.smithHeart.heat.gripSummary':
-    '伊格纳扎尔每次攻击命中都会给它的坦克叠加一层：每层每秒造成{per}点火焰伤害，最多{most}层，持续{seconds}秒。伊格纳扎尔沉没期间，层数保持不变：既不灼烧，也不消退。',
+    '伊格纳扎尔每次攻击命中都会给它的坦克叠加一层：每层每秒造成{per}点火焰伤害，层数没有上限，持续{seconds}秒。伊格纳扎尔沉没期间，层数保持不变：既不灼烧，也不消退。',
   'bossJournal.smithHeart.heat.gripResponse': '{swap}层时换坦。',
   'bossJournal.smithHeart.heat.brandSummary':
     '每{every}秒，无论伊格纳扎尔在做什么，它都会向它的坦克掷出一枚烙印，提前{lead}秒预警：造成{min}到{max}点火焰伤害，坦克在{seconds}秒内受到的火焰及其他魔法伤害提高{taken}。伊格纳扎尔沉没期间绝不会出现。',
@@ -20100,6 +20099,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.sated': '无法再获得团队急速效果',
   'hudChrome.auraEffect.solarReprisal':
     '你的下一次向阳飞盾不消耗法力、无视冷却时间且伤害提高 {pct}%；恩典之锤无视冷却时间并为你恢复相当于伤害量 100% 的生命值；或使治愈之光变为瞬发',
+  'hudChrome.auraEffect.swingVuln': '施加此效果的施法者的自动攻击对你造成的伤害提高 {pct}%',
   'hudChrome.auraEffect.sourceVuln': '受到施加此效果的施法者造成的伤害提高 {pct}%',
   'hudChrome.auraEffect.spellDamage': '法术伤害提高 {pct}%',
   'hudChrome.auraEffect.spellHaste': '施法速度提高 {pct}%',
@@ -23697,7 +23697,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.heatGuardian.scorched':
     '受到的火焰、冰霜、自然、暗影和奥术伤害提高{pct}%。每{every}秒，炉心闪焰会击中所有距离涌泉超过{reach}码的人并刷新此效果。',
   'hudChrome.auraEffect.heatGuardian.grip':
-    '每秒受到{total}点火焰伤害（{stacks}层中每层{per}点）。守护者每次命中都会叠加一层（最多{most}层），持续{seconds}秒：在灼烧过重之前换坦克。',
+    '每秒受到{total}点火焰伤害（{stacks}层中每层{per}点）。守护者每次命中都会叠加一层（没有上限），持续{seconds}秒：在灼烧过重之前换坦克。',
   'hudChrome.auraEffect.heatGuardian.kindling':
     '{seconds}秒后你会在{trail}秒内留下火焰足迹。每一块足迹每秒对友方造成{min}到{max}点火焰伤害，并为站在其中的涌泉之子每秒恢复{heal}%生命值：离开团队和涌泉之子的路线。英雄和史诗难度：{heroicMin}到{heroicMax}点伤害。',
   'hudChrome.auraEffect.heatGuardian.trail':
@@ -23769,6 +23769,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.council.rushExposed': '受到的伤害提高{pct}%：山岳冲锋撞碎了诅咒石柱。',
   'hudChrome.auraEffect.council.collapse':
     '采石场正在坍塌：每{every}秒，你每层受到{min}到{max}点伤害，且每次增加一层。诅咒石柱碎裂时结束。',
+  'hudChrome.auraEffect.council.weight':
+    '重锤守护者的自动攻击对你造成的伤害提高{pct}%（{stacks}层，每层{per}%）。每次命中你的重锤之压都会叠加一层（没有上限），并将持续时间重置为{seconds}秒。重锤之压本身的伤害不会提高。达到{swap}层时换坦。',
   'hudChrome.auraEffect.council.pillarLimit':
     '每根石柱最多只能为{limit}名玩家挡住山岳之怒。躲在后面的人更多时，每人承受冲击的{share}%。未躲藏者在普通难度受到{min}到{max}点伤害，英雄难度{heroicMin}到{heroicMax}点，史诗难度{mythicMin}到{mythicMax}点。',
   'hudChrome.council.say.guardian_rush': '那就站在我的路上吧。群山从不绕行。',
@@ -25470,11 +25472,11 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.breathGuardian.blowMarkRuin':
     '施法结束时风箱重击命中你：造成{min}到{max}点自然伤害，并将你径直向远离气息守护者的方向掀出崖台。只有瑟萨莉队长的锚定能让你站稳。英雄和史诗难度：{heroicMin}到{heroicMax}点伤害。',
   'hudChrome.auraEffect.breathGuardian.battered':
-    '你的下一次风箱重击会将你径直向远离气息守护者的方向掀飞{next}码（{stacks}层：每层都让它掀得更远）。每次命中你的风箱重击都会叠加一层，并将持续时间重置为{seconds}秒。达到{swap}层时换坦。英雄和史诗难度下，{heroicRuin}层时的重击会将你掀出崖台；普通难度下它总会在边缘前停下。',
+    '你的下一次风箱重击会将你径直向远离气息守护者的方向掀飞{next}码，它的自动攻击对你造成的伤害提高{pct}%（{stacks}层，每层{per}%）。每次命中你的风箱重击都会叠加一层（没有上限），并将持续时间重置为{seconds}秒。达到{swap}层时换坦。英雄和史诗难度下，{heroicRuin}层时的重击会将你掀出崖台；普通难度下它总会在边缘前停下。',
   'hudChrome.auraEffect.breathGuardian.thunderLaden':
-    '你受到的自然及其他魔法伤害提高{pct}%（{stacks}层，每层{per}%）。每次命中你的雷霆鞭笞造成{min}到{max}点自然伤害，叠加一层，并将持续时间重置为{seconds}秒。达到{draw}层起，每道跳跃雷击也会跳到你身上。达到{swap}层时换坦。英雄和史诗难度：{heroicMin}到{heroicMax}点伤害。',
+    '气息守护者的自动攻击对你造成的伤害提高{pct}%（{stacks}层，每层{per}%）。每次命中你的雷霆鞭笞造成{min}到{max}点自然伤害，叠加一层（没有上限），并将持续时间重置为{seconds}秒。达到{draw}层起，每道跳跃雷击也会跳到你身上。达到{swap}层时换坦。英雄和史诗难度：{heroicMin}到{heroicMax}点伤害。',
   'hudChrome.auraEffect.quenchGuardian.tempered':
-    '淬火打击已淬炼你{stacks}次：你的寒意不会低于{floor}，你受到的冰霜伤害提高{pct}%。每次命中你的淬火打击都会叠加一层（每层{cold}点寒意和{per}%冰霜伤害），并将持续时间重置为{seconds}秒。达到{swap}层时换坦。英雄和史诗难度下，{heroicMax}层会将你的寒意维持在{max}，你会被冻结；普通难度最多{normalMax}层（{normalFloor}点寒意）。',
+    '淬火打击已淬炼你{stacks}次：你的寒意不会低于{floor}，淬火守护者的自动攻击对你造成的伤害提高{pct}%。每次命中你的淬火打击都会造成{hitMin}到{hitMax}点冰霜伤害，并叠加一层（没有上限；每层{cold}点寒意，自动攻击伤害提高{per}%），并将持续时间重置为{seconds}秒。达到{swap}层时换坦。英雄和史诗难度下，{heroicMax}层会将你的寒意维持在{max}，你会被冻结；普通难度下寒意下限最多为{normalFloor}。',
   'hudChrome.knotAlert.batteredTitle': '风蚀 x{stacks}：换坦！',
   'hudChrome.knotAlert.chargedTitle': '雷霆缠身 x{stacks}：换坦！',
   'hudChrome.knotAlert.ruinTitle': '风箱重击会把你掀出边缘！',

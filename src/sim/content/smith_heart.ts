@@ -533,7 +533,7 @@ export const SMITH_HEART_MOBS: Record<string, MobTemplate> = {
       arcDeg: QUENCH_TUNING.strikeArcDeg,
       range: QUENCH_TUNING.strikeRange,
       mult: 0.6,
-      name: 'Tempering Strike',
+      name: QUENCH_NAMES.strike,
     },
     trashKit: {
       cone: {
@@ -580,7 +580,8 @@ export const SMITH_HEART_MOBS: Record<string, MobTemplate> = {
       perTick: HEAT_TUNING.gripPerTick,
       interval: 1,
       duration: HEAT_TUNING.gripSeconds,
-      maxStacks: HEAT_TUNING.gripMaxStacks,
+      // No limit to the stacks (heat_ids.ts HEAT_TUNING gripSeconds' note).
+      maxStacks: Number.POSITIVE_INFINITY,
       name: HEAT_NAMES.grip,
       school: 'fire',
     },

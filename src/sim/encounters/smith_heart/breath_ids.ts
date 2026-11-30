@@ -116,12 +116,14 @@ export const BREATH_AURAS = {
    *  still air, or waking with the scene's clock in `remaining` and
    *  `duration`). */
   intro: 'heart_breath_intro',
-  /** Wind-Battered (breath_blow.ts): Bellows Blow's stacks on the tank
-   *  (`stacks`; `value` the next blow's throw in yards, `value2` 1 when that
-   *  throw is the ruinous one, `value3` the tier's swap count). */
+  /** Wind-Battered (breath_blow.ts): Bellows Blow's stacks on the tank, no
+   *  limit (`stacks`; `value` the raise to the guardian's own auto-attacks on
+   *  it, a `swing_vuln`; `value2` the next blow's throw in yards; `value3` the
+   *  tier's swap count). */
   battered: 'heart_breath_wind_battered',
   /** Thunder-Laden (breath_blow.ts): Thunder Lash's stacks on the tank
-   *  (`stacks`; `value` the magic damage taken, a `spellvuln`; `value2` the
+   *  (`stacks`, no limit; `value` the raise to the guardian's own
+   *  auto-attacks on it, a `swing_vuln`; `value2` the
    *  tier's `thunderDraw`, from which every Leaping Bolt leaps to them too;
    *  `value3` the tier's swap count). */
   thunderLaden: 'heart_breath_thunder_laden',
@@ -367,18 +369,19 @@ export interface BreathDifficultyRules {
   stormHeart: BreathKnotRules | null;
   /** The tank swap (breath_blow.ts). Bellows Blow's throw by the
    *  Wind-Battered stacks the tank already carries (the last entry for any
-   *  more), whether the throw always stops short of the lip (Normal: it
-   *  displaces, never kills), the most stacks, and the count the tanks are
+   *  more; every blow throws, a fresh tank too), whether the throw always
+   *  stops short of the lip (Normal: it displaces, never kills), a stack's
+   *  raise to the guardian's own auto-attacks on the tank (a `swing_vuln`,
+   *  swing_stack.ts: no limit to the stacks), and the count the tanks are
    *  told to swap at (the alert, the bots). */
   blowThrow: readonly number[];
   blowSafe: boolean;
-  blowMax: number;
+  blowStep: number;
   blowSwap: number;
-  /** Thunder Lash: the magic damage each Thunder-Laden stack adds, the most
-   *  stacks, the swap count, and the stacks from which every Leaping Bolt
-   *  leaps to them too. */
-  thunderPct: number;
-  thunderMax: number;
+  /** Thunder Lash: a Thunder-Laden stack's raise to the guardian's own
+   *  auto-attacks on the tank (no limit to the stacks), the swap count, and
+   *  the stacks from which every Leaping Bolt leaps to them too. */
+  thunderStep: number;
   thunderSwap: number;
   thunderDraw: number;
 }
@@ -489,10 +492,9 @@ export const BREATH_DIFFICULTY: Readonly<Record<BreathDifficulty, BreathDifficul
     // A swap asked for: the blow displaces, never throws off the Cornice.
     blowThrow: [3, 5, 7, 9, 10, 11],
     blowSafe: true,
-    blowMax: 6,
+    blowStep: 0.6,
     blowSwap: 4,
-    thunderPct: 0.08,
-    thunderMax: 6,
+    thunderStep: 0.6,
     thunderSwap: 4,
     thunderDraw: 4,
   },
@@ -531,10 +533,9 @@ export const BREATH_DIFFICULTY: Readonly<Record<BreathDifficulty, BreathDifficul
     // anywhere on it: swap at 3.
     blowThrow: [6, 10, 15, 22, 60],
     blowSafe: false,
-    blowMax: 5,
+    blowStep: 1,
     blowSwap: 3,
-    thunderPct: 0.2,
-    thunderMax: 8,
+    thunderStep: 1,
     thunderSwap: 3,
     thunderDraw: 3,
   },
@@ -573,10 +574,9 @@ export const BREATH_DIFFICULTY: Readonly<Record<BreathDifficulty, BreathDifficul
     // anywhere on it: swap at 3.
     blowThrow: [6, 10, 15, 22, 60],
     blowSafe: false,
-    blowMax: 5,
+    blowStep: 1,
     blowSwap: 3,
-    thunderPct: 0.2,
-    thunderMax: 8,
+    thunderStep: 1,
     thunderSwap: 3,
     thunderDraw: 3,
   },
@@ -750,8 +750,13 @@ export const BREATH_TUNING = {
   blowFirst: 8,
   blowEvery: 10,
   blowCast: 1.5,
-  blowHitMin: 200,
-  blowHitMax: 240,
+  // The tank-damage pass of 2026-11-25 (was 200 to 240): the dev parses had
+  // the tank at 60 to 75 percent of a similarly geared normal Crucible tank's damage taken. A blow
+  // lands every 11 to 18 s (its bar, the throw and the calm after it), so
+  // each one carries a Crucible-sized tank hit (Maker's Brand about 640,
+  // Forge Strike about 1,000). 1,150 to 1,300 killed a kit-geared bot tank.
+  blowHitMin: 800,
+  blowHitMax: 900,
   blowStackSeconds: 25,
   blowLipMargin: 3,
   /** The ruinous throw's slide runs at this pace (yards a second, half the
@@ -764,8 +769,9 @@ export const BREATH_TUNING = {
   thunderFirst: 6,
   thunderEvery: 10,
   thunderCast: 1.5,
-  thunderMin: 220,
-  thunderMax: 260,
+  // The same pass (was 220 to 260).
+  thunderMin: 840,
+  thunderMax: 940,
   thunderSeconds: 25,
   // Heroic and Mythic: the Knotted Gale (breath_heart.ts). The numbers that
   // differ by tier (the fuse, the walk, how many balls) are the tier row's
